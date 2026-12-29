@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: cloud
+---
+spring:
+  profiles: cloud
+  application:
+    name: location
+  cloud:
+     uri: http://${cloud_host}:8888/
+     enabled: true
+encrypt:
+  failOnError: false
+---
+spring:
+  profiles: local
+  application:
+    name: location
+  cloud:
+    config:
+      uri: http://configserver:8888
+      enabled: false
+encrypt:
+  failOnError: false
